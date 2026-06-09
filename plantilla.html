@@ -1,0 +1,743 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- =========================================================================
+         1. CONFIGURACIÓN SEO Y PESTAÑA (Editar aquí la descripción y título)
+         ========================================================================= -->
+    <!-- Descripción que aparece en los buscadores como Google (Cámbiala por la de tu local) -->
+    <meta name="description" content="Aureum Barber - Estilo, identidad y precisión en cada corte. Visita nuestra barbería premium.">
+    
+    <!-- Título de la pestaña de tu sitio web -->
+    <title>Aureum Barber | Barbería Premium & Estilo Masculino</title>
+    
+    <!-- Google Fonts: Fuentes tipográficas premium cargadas automáticamente -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Lucide Icons: Biblioteca para los iconos del sitio (Tijeras, reloj, etc.) -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <!-- Tailwind Compiled Stylesheet: Archivo con los estilos de diseño compilados -->
+    <link href="./css/style.css" rel="stylesheet">
+</head>
+<body class="bg-zinc-950 text-zinc-100 font-sans selection:bg-amber-500 selection:text-black overflow-x-hidden">
+
+    <!-- Efectos de luces de fondo (Glows ambientales, decorativos) -->
+    <div class="absolute top-0 left-1/4 w-[500px] h-[500px] bg-amber-500/10 rounded-full blur-[120px] pointer-events-none -z-10 animate-pulse-slow"></div>
+    <div class="absolute top-1/3 right-1/4 w-[600px] h-[600px] bg-orange-500/5 rounded-full blur-[150px] pointer-events-none -z-10"></div>
+    <div class="absolute bottom-1/4 left-1/3 w-[500px] h-[500px] bg-amber-600/5 rounded-full blur-[130px] pointer-events-none -z-10 animate-pulse-slow"></div>
+
+    <!-- =========================================================================
+         2. MENÚ DE NAVEGACIÓN Y LOGO
+         ========================================================================= -->
+    <header id="main-header" class="fixed top-0 left-0 w-full z-40 transition-all duration-300 border-b border-transparent">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 sm:h-24 flex items-center justify-between">
+            
+            <!-- [EDITAR LOGO]: Puedes cambiar el icono y el texto de la marca del local -->
+            <a href="#" class="flex items-center gap-2 group">
+                <!-- Icono de tijeras (puedes cambiarlo por otro icono de la librería Lucide) -->
+                <div class="w-10 h-10 rounded-lg bg-gradient-to-br from-amber-400 to-amber-600 flex items-center justify-center shadow-lg shadow-amber-500/20 group-hover:scale-105 transition-transform">
+                    <i data-lucide="scissors" class="w-5 h-5 text-zinc-950 stroke-[2]"></i>
+                </div>
+                <div class="flex flex-col">
+                    <!-- Nombre principal en letras grandes -->
+                    <span class="font-display font-bold text-xl tracking-wider text-zinc-100 group-hover:text-amber-400 transition-colors">AUREUM</span>
+                    <!-- Texto secundario debajo del nombre -->
+                    <span class="text-[10px] tracking-[0.25em] text-amber-500 font-medium -mt-1">BARBER CLUB</span>
+                </div>
+            </a>
+
+            <!-- [EDITAR ENLACES DEL MENÚ DESKTOP]: Nombres de las secciones de navegación -->
+            <nav class="hidden md:flex items-center gap-8">
+                <a href="#inicio" class="text-zinc-400 hover:text-zinc-100 text-sm font-medium tracking-wide transition-colors">Inicio</a>
+                <a href="#servicios" class="text-zinc-400 hover:text-zinc-100 text-sm font-medium tracking-wide transition-colors">Servicios</a>
+                <a href="#equipo" class="text-zinc-400 hover:text-zinc-100 text-sm font-medium tracking-wide transition-colors">El Equipo</a>
+                <a href="#galeria" class="text-zinc-400 hover:text-zinc-100 text-sm font-medium tracking-wide transition-colors">Galería</a>
+                <a href="#contacto" class="text-zinc-400 hover:text-zinc-100 text-sm font-medium tracking-wide transition-colors">Horarios & Info</a>
+            </nav>
+
+            <!-- [EDITAR BOTÓN DE CONTACTO NAVBAR]: Botón que lleva a la sección de datos/teléfono -->
+            <div class="hidden md:block">
+                <a href="#contacto" class="relative inline-flex items-center justify-center p-0.5 mb-2 me-2 overflow-hidden text-sm font-medium text-zinc-100 rounded-lg group bg-gradient-to-br from-amber-500 to-orange-600 group-hover:from-amber-500 group-hover:to-orange-600 hover:text-zinc-950 focus:ring-4 focus:outline-none focus:ring-amber-800 transition-all duration-300 shadow-lg shadow-amber-500/10 hover:shadow-amber-500/20">
+                    <span class="relative px-5 py-2.5 transition-all ease-in duration-75 bg-zinc-950 rounded-md group-hover:bg-opacity-0">
+                        Contactar
+                    </span>
+                </a>
+            </div>
+
+            <!-- Botón del menú móvil (No modificar) -->
+            <button id="mobile-menu-btn" class="md:hidden p-2 text-zinc-400 hover:text-zinc-100 focus:outline-none" aria-label="Abrir menú">
+                <i data-lucide="menu" id="menu-icon" class="w-6 h-6"></i>
+                <i data-lucide="x" id="close-icon" class="w-6 h-6 hidden"></i>
+            </button>
+        </div>
+
+        <!-- [EDITAR ENLACES MENÚ MÓVIL]: Mismo menú pero adaptado para teléfonos -->
+        <div id="mobile-menu" class="hidden md:hidden absolute top-full left-0 w-full bg-zinc-950/95 backdrop-blur-xl border-b border-zinc-900 py-6 px-4 flex flex-col gap-4 shadow-xl transition-all duration-300">
+            <a href="#inicio" onclick="toggleMobileMenu()" class="text-zinc-400 hover:text-zinc-100 text-base font-medium py-2 transition-colors">Inicio</a>
+            <a href="#servicios" onclick="toggleMobileMenu()" class="text-zinc-400 hover:text-zinc-100 text-base font-medium py-2 transition-colors">Servicios</a>
+            <a href="#equipo" onclick="toggleMobileMenu()" class="text-zinc-400 hover:text-zinc-100 text-base font-medium py-2 transition-colors">El Equipo</a>
+            <a href="#galeria" onclick="toggleMobileMenu()" class="text-zinc-400 hover:text-zinc-100 text-base font-medium py-2 transition-colors">Galería</a>
+            <a href="#contacto" onclick="toggleMobileMenu()" class="text-zinc-400 hover:text-zinc-100 text-base font-medium py-2 transition-colors">Horarios & Info</a>
+            
+            <!-- [EDITAR BOTÓN CONTACTAR MÓVIL]: Enlace del botón inferior en teléfonos -->
+            <a href="#contacto" onclick="toggleMobileMenu()" class="w-full text-center mt-4 py-3 bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-600 hover:to-orange-600 text-zinc-950 font-bold tracking-wider rounded-lg transition-colors block">
+                Contactar Ahora
+            </a>
+        </div>
+    </header>
+
+    <!-- Contenido Principal -->
+    <main>
+
+        <!-- =========================================================================
+             3. SECCIÓN HERO (Presentación Principal del Sitio)
+             ========================================================================= -->
+        <section id="inicio" class="relative min-h-screen flex items-center justify-center pt-24 overflow-hidden">
+            <div class="absolute inset-0 z-0">
+                <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-zinc-900/40 via-zinc-950/95 to-zinc-950"></div>
+                <div class="absolute inset-0 bg-[linear-gradient(to_right,#8080800a_1px,transparent_1px),linear-gradient(to_bottom,#8080800a_1px,transparent_1px)] bg-[size:14px_24px]"></div>
+            </div>
+
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center py-20">
+                
+                <!-- [EDITAR BADGE SUPERIOR]: Pequeña etiqueta de texto con destello -->
+                <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-zinc-900 border border-zinc-800 text-amber-400/90 text-xs font-semibold tracking-widest uppercase mb-6 shadow-md">
+                    <span class="flex h-2 w-2 relative">
+                        <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-amber-400 opacity-75"></span>
+                        <span class="relative inline-flex rounded-full h-2 w-2 bg-amber-500"></span>
+                    </span>
+                    Experiencia Barbería Premium
+                </div>
+
+                <!-- [EDITAR TÍTULO PRINCIPAL]: El titular de impacto con palabra destacada en degradado -->
+                <h1 class="font-display font-extrabold text-4xl sm:text-6xl md:text-7xl tracking-tight text-zinc-100 max-w-4xl mx-auto leading-[1.1] mb-6">
+                    Estilo, identidad y <span class="bg-gradient-to-r from-amber-400 via-amber-500 to-orange-500 bg-clip-text text-transparent drop-shadow-sm">precisión</span> en cada corte
+                </h1>
+
+                <!-- [EDITAR SUBTÍTULO]: Texto explicativo corto debajo del título -->
+                <p class="text-zinc-400 text-base sm:text-lg md:text-xl max-w-2xl mx-auto font-light leading-relaxed mb-10">
+                    Un espacio diseñado exclusivamente para el caballero contemporáneo. Fusionamos el arte clásico de la barbería tradicional con técnicas vanguardistas.
+                </p>
+
+                <!-- [EDITAR BOTONES DE ACCIÓN]: Enlaces para reservar o ver servicios -->
+                <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                    <!-- Botón Principal: Por defecto baja a la sección de contacto para ver horarios/celular -->
+                    <a href="#contacto" class="w-full sm:w-auto px-8 py-4 bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-600 hover:to-orange-600 text-zinc-950 font-bold tracking-wider rounded-lg transition-all duration-300 hover:scale-[1.03] shadow-lg shadow-amber-500/20 flex items-center justify-center gap-2 group">
+                        <span>Reservar Turno</span>
+                        <i data-lucide="phone" class="w-5 h-5 transition-transform group-hover:translate-x-1"></i>
+                    </a>
+                    <!-- Botón Secundario: Lleva al listado de precios -->
+                    <a href="#servicios" class="w-full sm:w-auto px-8 py-4 bg-zinc-900/80 hover:bg-zinc-800 text-zinc-100 font-semibold tracking-wide border border-zinc-800 rounded-lg transition-all duration-300 flex items-center justify-center gap-2">
+                        Ver Servicios
+                    </a>
+                </div>
+
+                <!-- [EDITAR NÚMEROS / ESTADÍSTICAS]: Bloque de datos numéricos sobre el negocio -->
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-6 max-w-4xl mx-auto mt-20 pt-10 border-t border-zinc-900 text-center">
+                    <div>
+                        <div class="font-display font-bold text-2xl sm:text-3xl text-amber-500">100%</div>
+                        <div class="text-zinc-500 text-xs tracking-wider uppercase mt-1">Clientes Satisfechos</div>
+                    </div>
+                    <div>
+                        <div class="font-display font-bold text-2xl sm:text-3xl text-amber-500">+15 Años</div>
+                        <div class="text-zinc-500 text-xs tracking-wider uppercase mt-1">De Experiencia</div>
+                    </div>
+                    <div>
+                        <div class="font-display font-bold text-2xl sm:text-3xl text-amber-500">3</div>
+                        <div class="text-zinc-500 text-xs tracking-wider uppercase mt-1">Barberos Expertos</div>
+                    </div>
+                    <div>
+                        <div class="font-display font-bold text-2xl sm:text-3xl text-amber-500">4.9/5</div>
+                        <div class="text-zinc-500 text-xs tracking-wider uppercase mt-1">Reseñas Google</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Flecha animada de scroll (decorativo) -->
+            <div class="absolute bottom-6 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 pointer-events-none hidden sm:flex">
+                <span class="text-[10px] tracking-[0.2em] text-zinc-600 uppercase">Explorar</span>
+                <div class="w-6 h-10 border border-zinc-800 rounded-full flex justify-center p-1">
+                    <div class="w-1.5 h-1.5 bg-amber-500 rounded-full animate-bounce"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================================================
+             4. MENÚ DE SERVICIOS Y TARIFAS (Billboard clásico de barbería)
+             ========================================================================= -->
+        <section id="servicios" class="py-24 bg-zinc-950 border-t border-zinc-900 relative">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                
+                <!-- Encabezado de la Sección -->
+                <div class="text-center max-w-3xl mx-auto mb-16">
+                    <span class="text-amber-500 font-semibold text-xs uppercase tracking-[0.2em]">Menú de Servicios</span>
+                    <h2 class="font-display font-bold text-3xl sm:text-4xl md:text-5xl text-zinc-100 mt-2">Tarifas y Especialidades</h2>
+                    <div class="w-16 h-1 bg-gradient-to-r from-amber-500 to-orange-500 mx-auto mt-4 rounded-full"></div>
+                </div>
+
+                <!-- Grilla de Servicios -->
+                <div class="grid md:grid-cols-2 gap-12 lg:gap-16">
+                    
+                    <!-- [EDITAR COLUMNA IZQUIERDA: Cortes y Estilos] -->
+                    <div class="bg-zinc-900/40 border border-zinc-900 rounded-2xl p-8 sm:p-10 relative overflow-hidden backdrop-blur-sm">
+                        <div class="absolute top-0 right-0 w-24 h-24 bg-amber-500/5 rounded-full blur-2xl"></div>
+                        <div class="flex items-center gap-3 mb-8 pb-4 border-b border-zinc-800">
+                            <i data-lucide="scissors" class="w-6 h-6 text-amber-500"></i>
+                            <h3 class="font-display font-bold text-xl sm:text-2xl text-zinc-100 tracking-wide">Cortes & Peinado</h3>
+                        </div>
+
+                        <div class="space-y-6">
+                            <!-- [SERVICIO 1] -->
+                            <div class="group flex flex-col gap-1.5">
+                                <div class="flex items-end justify-between gap-4">
+                                    <span class="font-display font-medium text-lg text-zinc-200 group-hover:text-amber-400 transition-colors">Corte Clásico</span>
+                                    <span class="h-[1px] bg-zinc-800 flex-grow mb-1.5 border-dashed border-t border-zinc-700"></span>
+                                    <span class="font-display font-bold text-lg text-amber-500">$3.500</span>
+                                </div>
+                                <p class="text-zinc-500 text-sm font-light">Asesoramiento, lavado, corte con tijera/máquina y peinado final con productos premium.</p>
+                            </div>
+                            
+                            <!-- [SERVICIO 2] -->
+                            <div class="group flex flex-col gap-1.5">
+                                <div class="flex items-end justify-between gap-4">
+                                    <span class="font-display font-medium text-lg text-zinc-200 group-hover:text-amber-400 transition-colors">Perfilado de Barba</span>
+                                    <span class="h-[1px] bg-zinc-800 flex-grow mb-1.5 border-dashed border-t border-zinc-700"></span>
+                                    <span class="font-display font-bold text-lg text-amber-500">$2.500</span>
+                                </div>
+                                <p class="text-zinc-500 text-sm font-light">Diseño de barba, afeitado tradicional con navaja, toallas calientes y bálsamo hidratante.</p>
+                            </div>
+                            
+                            <!-- [SERVICIO 3] -->
+                            <div class="group flex flex-col gap-1.5">
+                                <div class="flex items-end justify-between gap-4">
+                                    <span class="font-display font-medium text-lg text-zinc-200 group-hover:text-amber-400 transition-colors">Degradado / Fade</span>
+                                    <span class="h-[1px] bg-zinc-800 flex-grow mb-1.5 border-dashed border-t border-zinc-700"></span>
+                                    <span class="font-display font-bold text-lg text-amber-500">$4.000</span>
+                                </div>
+                                <p class="text-zinc-500 text-sm font-light">Degradados ultra-precisos (Skin Fade, High/Low Fade) adaptados a la estructura craneal.</p>
+                            </div>
+                            
+                            <!-- [SERVICIO 4] -->
+                            <div class="group flex flex-col gap-1.5">
+                                <div class="flex items-end justify-between gap-4">
+                                    <span class="font-display font-medium text-lg text-zinc-200 group-hover:text-amber-400 transition-colors">Corte Infantil (Menores de 12)</span>
+                                    <span class="h-[1px] bg-zinc-800 flex-grow mb-1.5 border-dashed border-t border-zinc-700"></span>
+                                    <span class="font-display font-bold text-lg text-amber-500">$2.800</span>
+                                </div>
+                                <p class="text-zinc-500 text-sm font-light">Corte dinámico y moderno para los más chicos en un ambiente amigable y divertido.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- [EDITAR COLUMNA DERECHA: Color y Tratamientos] -->
+                    <div class="bg-zinc-900/40 border border-zinc-900 rounded-2xl p-8 sm:p-10 relative overflow-hidden backdrop-blur-sm">
+                        <div class="absolute top-0 right-0 w-24 h-24 bg-orange-500/5 rounded-full blur-2xl"></div>
+                        <div class="flex items-center gap-3 mb-8 pb-4 border-b border-zinc-800">
+                            <i data-lucide="sparkles" class="w-6 h-6 text-amber-500"></i>
+                            <h3 class="font-display font-bold text-xl sm:text-2xl text-zinc-100 tracking-wide">Color & Tratamientos</h3>
+                        </div>
+
+                        <div class="space-y-6">
+                            <!-- [SERVICIO 5] -->
+                            <div class="group flex flex-col gap-1.5">
+                                <div class="flex items-end justify-between gap-4">
+                                    <span class="font-display font-medium text-lg text-zinc-200 group-hover:text-amber-400 transition-colors">Coloración / Tinte</span>
+                                    <span class="h-[1px] bg-zinc-800 flex-grow mb-1.5 border-dashed border-t border-zinc-700"></span>
+                                    <span class="font-display font-bold text-lg text-amber-500">$7.000</span>
+                                </div>
+                                <p class="text-zinc-500 text-sm font-light">Cubrimiento de canas o cambio total de color con productos que cuidan tu cuero cabelludo.</p>
+                            </div>
+                            
+                            <!-- [SERVICIO 6] -->
+                            <div class="group flex flex-col gap-1.5">
+                                <div class="flex items-end justify-between gap-4">
+                                    <span class="font-display font-medium text-lg text-zinc-200 group-hover:text-amber-400 transition-colors">Reflejos / Mechas</span>
+                                    <span class="h-[1px] bg-zinc-800 flex-grow mb-1.5 border-dashed border-t border-zinc-700"></span>
+                                    <span class="font-display font-bold text-lg text-amber-500">$8.500</span>
+                                </div>
+                                <p class="text-zinc-500 text-sm font-light">Mechas e iluminaciones localizadas para aportar luz, volumen y contraste a tu cabello.</p>
+                            </div>
+                            
+                            <!-- [SERVICIO 7] -->
+                            <div class="group flex flex-col gap-1.5">
+                                <div class="flex items-end justify-between gap-4">
+                                    <span class="font-display font-medium text-lg text-zinc-200 group-hover:text-amber-400 transition-colors">Alisado / Keratina</span>
+                                    <span class="h-[1px] bg-zinc-800 flex-grow mb-1.5 border-dashed border-t border-zinc-700"></span>
+                                    <span class="font-display font-bold text-lg text-amber-500">$10.000</span>
+                                </div>
+                                <p class="text-zinc-500 text-sm font-light">Tratamiento alisador anti-frizz. Nutrición profunda para un cabello dócil y brillante.</p>
+                            </div>
+                            
+                            <!-- [SERVICIO 8 - COMBO ESPECIAL] -->
+                            <div class="group flex flex-col gap-1.5">
+                                <div class="flex items-end justify-between gap-4">
+                                    <span class="font-display font-medium text-lg text-zinc-200 group-hover:text-amber-400 transition-colors">Combo Imperial (Especial)</span>
+                                    <span class="h-[1px] bg-zinc-800 flex-grow mb-1.5 border-dashed border-t border-zinc-700"></span>
+                                    <span class="font-display font-bold text-lg text-amber-500">$8.900</span>
+                                </div>
+                                <p class="text-zinc-500 text-sm font-light">Corte premium, afeitado con navaja, toallas calientes, exfoliación facial y bebida cortesía.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- [EDITAR CUADRO DE LLAMADA DE ACCIÓN INFERIOR] -->
+                <div class="mt-16 bg-gradient-to-r from-zinc-900 to-zinc-900/50 border border-zinc-900 rounded-2xl p-6 sm:p-8 flex flex-col md:flex-row items-center justify-between gap-6">
+                    <div class="text-center md:text-left">
+                        <h4 class="font-display font-bold text-lg sm:text-xl text-zinc-100">¿Buscás un cambio de estilo a medida?</h4>
+                        <p class="text-zinc-400 text-sm font-light mt-1">Ponete en contacto con nosotros para reservar tu lugar.</p>
+                    </div>
+                    <a href="#contacto" class="w-full md:w-auto px-6 py-3.5 bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-600 hover:to-orange-600 text-zinc-950 font-bold text-sm tracking-wider rounded-lg text-center transition-transform hover:scale-105 shadow-md shadow-amber-500/10">
+                        Consultar Disponibilidad
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================================================
+             5. EL EQUIPO / PROFESIONALES (Tarjetas dinámicas con sus especialidades)
+             ========================================================================= -->
+        <section id="equipo" class="py-24 bg-zinc-950 relative">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                
+                <!-- Encabezado de la Sección -->
+                <div class="text-center max-w-3xl mx-auto mb-16">
+                    <span class="text-amber-500 font-semibold text-xs uppercase tracking-[0.2em]">Profesionales</span>
+                    <h2 class="font-display font-bold text-3xl sm:text-4xl md:text-5xl text-zinc-100 mt-2">Maestros de la Tijera</h2>
+                    <div class="w-16 h-1 bg-gradient-to-r from-amber-500 to-orange-500 mx-auto mt-4 rounded-full"></div>
+                </div>
+
+                <!-- Lista de Profesionales (Grilla) -->
+                <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-8">
+                    
+                    <!-- [EDITAR BARBERO 1] -->
+                    <div class="group bg-zinc-900/40 border border-zinc-900 hover:border-amber-500/30 rounded-2xl overflow-hidden transition-all duration-300 flex flex-col">
+                        <div class="relative h-96 overflow-hidden">
+                            <!-- Foto: Reemplaza la URL de Unsplash por la de tu estilista -->
+                            <img src="https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=600&q=80" alt="Mateo Silva - Barber" class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500">
+                            <div class="absolute inset-0 bg-gradient-to-t from-zinc-950 via-transparent to-transparent opacity-90"></div>
+                            
+                            <!-- Redes Sociales del Barbero: Reemplazar el "#" por el link a su Instagram/WhatsApp -->
+                            <div class="absolute bottom-4 right-4 flex gap-2">
+                                <a href="#" class="w-8 h-8 rounded-full bg-zinc-900/90 border border-zinc-800 text-zinc-300 hover:text-amber-500 flex items-center justify-center transition-colors hover:scale-105" aria-label="Instagram">
+                                    <i data-lucide="instagram" class="w-4 h-4"></i>
+                                </a>
+                                <a href="#" class="w-8 h-8 rounded-full bg-zinc-900/90 border border-zinc-800 text-zinc-300 hover:text-amber-500 flex items-center justify-center transition-colors hover:scale-105" aria-label="WhatsApp">
+                                    <i data-lucide="phone" class="w-4 h-4"></i>
+                                </a>
+                            </div>
+                        </div>
+                        <div class="p-6 flex-grow flex flex-col">
+                            <!-- Rol o Cargo -->
+                            <span class="text-xs text-amber-500 font-semibold tracking-wider uppercase mb-1">Fundador & Master Barber</span>
+                            <!-- Nombre -->
+                            <h3 class="font-display font-bold text-xl text-zinc-100 group-hover:text-amber-400 transition-colors">Mateo Silva</h3>
+                            <!-- Pequeña biografía -->
+                            <p class="text-zinc-500 text-sm font-light mt-3 leading-relaxed flex-grow">
+                                Especialista en cortes modernos de alta precisión, degradados urbanos y asesoramiento personalizado de visajismo.
+                            </p>
+                            <!-- Etiquetas / Especialidades -->
+                            <div class="flex flex-wrap gap-2 mt-4 pt-4 border-t border-zinc-900">
+                                <span class="text-[10px] font-medium tracking-wide uppercase px-2.5 py-1 bg-zinc-900 border border-zinc-800 rounded-full text-zinc-400">Skin Fade</span>
+                                <span class="text-[10px] font-medium tracking-wide uppercase px-2.5 py-1 bg-zinc-900 border border-zinc-800 rounded-full text-zinc-400">Visajismo</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- [EDITAR BARBERO 2] -->
+                    <div class="group bg-zinc-900/40 border border-zinc-900 hover:border-amber-500/30 rounded-2xl overflow-hidden transition-all duration-300 flex flex-col">
+                        <div class="relative h-96 overflow-hidden">
+                            <!-- Foto -->
+                            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=600&q=80" alt="Julián Vega - Barber" class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500">
+                            <div class="absolute inset-0 bg-gradient-to-t from-zinc-950 via-transparent to-transparent opacity-90"></div>
+                            
+                            <!-- Redes Sociales -->
+                            <div class="absolute bottom-4 right-4 flex gap-2">
+                                <a href="#" class="w-8 h-8 rounded-full bg-zinc-900/90 border border-zinc-800 text-zinc-300 hover:text-amber-500 flex items-center justify-center transition-colors hover:scale-105" aria-label="Instagram">
+                                    <i data-lucide="instagram" class="w-4 h-4"></i>
+                                </a>
+                                <a href="#" class="w-8 h-8 rounded-full bg-zinc-900/90 border border-zinc-800 text-zinc-300 hover:text-amber-500 flex items-center justify-center transition-colors hover:scale-105" aria-label="WhatsApp">
+                                    <i data-lucide="phone" class="w-4 h-4"></i>
+                                </a>
+                            </div>
+                        </div>
+                        <div class="p-6 flex-grow flex flex-col">
+                            <!-- Rol -->
+                            <span class="text-xs text-amber-500 font-semibold tracking-wider uppercase mb-1">Maestro Barbólogo</span>
+                            <!-- Nombre -->
+                            <h3 class="font-display font-bold text-xl text-zinc-100 group-hover:text-amber-400 transition-colors">Julián Vega</h3>
+                            <!-- Biografía -->
+                            <p class="text-zinc-500 text-sm font-light mt-3 leading-relaxed flex-grow">
+                                Experto en rituales de afeitado clásico a navaja, diseño, perfilado y tratamiento de barbas largas e indomables.
+                            </p>
+                            <!-- Etiquetas -->
+                            <div class="flex flex-wrap gap-2 mt-4 pt-4 border-t border-zinc-900">
+                                <span class="text-[10px] font-medium tracking-wide uppercase px-2.5 py-1 bg-zinc-900 border border-zinc-800 rounded-full text-zinc-400">Navaja Libre</span>
+                                <span class="text-[10px] font-medium tracking-wide uppercase px-2.5 py-1 bg-zinc-900 border border-zinc-800 rounded-full text-zinc-400">Toalla Caliente</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- [EDITAR BARBERO 3] -->
+                    <div class="group bg-zinc-900/40 border border-zinc-900 hover:border-amber-500/30 rounded-2xl overflow-hidden transition-all duration-300 flex flex-col">
+                        <div class="relative h-96 overflow-hidden">
+                            <!-- Foto -->
+                            <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=600&q=80" alt="Enzo Rossi - Barber" class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500">
+                            <div class="absolute inset-0 bg-gradient-to-t from-zinc-950 via-transparent to-transparent opacity-90"></div>
+                            
+                            <!-- Redes Sociales -->
+                            <div class="absolute bottom-4 right-4 flex gap-2">
+                                <a href="#" class="w-8 h-8 rounded-full bg-zinc-900/90 border border-zinc-800 text-zinc-300 hover:text-amber-500 flex items-center justify-center transition-colors hover:scale-105" aria-label="Instagram">
+                                    <i data-lucide="instagram" class="w-4 h-4"></i>
+                                </a>
+                                <a href="#" class="w-8 h-8 rounded-full bg-zinc-900/90 border border-zinc-800 text-zinc-300 hover:text-amber-500 flex items-center justify-center transition-colors hover:scale-105" aria-label="WhatsApp">
+                                    <i data-lucide="phone" class="w-4 h-4"></i>
+                                </a>
+                            </div>
+                        </div>
+                        <div class="p-6 flex-grow flex flex-col">
+                            <!-- Rol -->
+                            <span class="text-xs text-amber-500 font-semibold tracking-wider uppercase mb-1">Especialista en Estilo & Color</span>
+                            <!-- Nombre -->
+                            <h3 class="font-display font-bold text-xl text-zinc-100 group-hover:text-amber-400 transition-colors">Enzo Rossi</h3>
+                            <!-- Biografía -->
+                            <p class="text-zinc-500 text-sm font-light mt-3 leading-relaxed flex-grow">
+                                Artista del color masculino y de los peinados estructurados. Experto en técnicas de alisados y cuidado capilar.
+                            </p>
+                            <!-- Etiquetas -->
+                            <div class="flex flex-wrap gap-2 mt-4 pt-4 border-t border-zinc-900">
+                                <span class="text-[10px] font-medium tracking-wide uppercase px-2.5 py-1 bg-zinc-900 border border-zinc-800 rounded-full text-zinc-400">Colorimetría</span>
+                                <span class="text-[10px] font-medium tracking-wide uppercase px-2.5 py-1 bg-zinc-900 border border-zinc-800 rounded-full text-zinc-400">Alisados</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================================================
+             6. GALERÍA DE TRABAJOS (Grid estilo Feed de Instagram)
+             ========================================================================= -->
+        <section id="galeria" class="py-24 bg-zinc-950 border-t border-zinc-900">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                
+                <!-- Encabezado de la Sección -->
+                <div class="text-center max-w-3xl mx-auto mb-16">
+                    <span class="text-amber-500 font-semibold text-xs uppercase tracking-[0.2em]">Galería de Estilos</span>
+                    <h2 class="font-display font-bold text-3xl sm:text-4xl md:text-5xl text-zinc-100 mt-2">Nuestros Mejores Trabajos</h2>
+                    <div class="w-16 h-1 bg-gradient-to-r from-amber-500 to-orange-500 mx-auto mt-4 rounded-full"></div>
+                </div>
+
+                <!-- [EDITAR IMÁGENES DE LA GALERÍA]: 
+                     Puedes cambiar las URLs en el atributo 'src' de las imágenes. 
+                     *IMPORTANTE*: Si editas estas imágenes, asegúrate de actualizar también 
+                     las URLs correspondientes dentro del listado 'galleryImages' en el script de JavaScript
+                     al final del archivo (alrededor de la línea 480) para que el visualizador grande (Lightbox)
+                     muestre la misma foto. -->
+                <div class="grid grid-cols-2 md:grid-cols-3 gap-4">
+                    
+                    <!-- Foto 1 -->
+                    <div class="relative group aspect-square rounded-xl overflow-hidden bg-zinc-900 border border-zinc-900 cursor-pointer" onclick="openLightbox(0)">
+                        <img src="https://images.unsplash.com/photo-1621605815971-fbc98d665033?auto=format&fit=crop&w=600&q=80" alt="Corte y Estilo 1" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
+                        <div class="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center flex-col gap-2">
+                            <i data-lucide="instagram" class="w-6 h-6 text-amber-500"></i>
+                            <span class="text-zinc-200 text-xs font-semibold tracking-wider">Ver Imagen</span>
+                        </div>
+                    </div>
+                    
+                    <!-- Foto 2 -->
+                    <div class="relative group aspect-square rounded-xl overflow-hidden bg-zinc-900 border border-zinc-900 cursor-pointer" onclick="openLightbox(1)">
+                        <img src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&w=600&q=80" alt="Corte y Estilo 2" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
+                        <div class="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center flex-col gap-2">
+                            <i data-lucide="instagram" class="w-6 h-6 text-amber-500"></i>
+                            <span class="text-zinc-200 text-xs font-semibold tracking-wider">Ver Imagen</span>
+                        </div>
+                    </div>
+                    
+                    <!-- Foto 3 -->
+                    <div class="relative group aspect-square rounded-xl overflow-hidden bg-zinc-900 border border-zinc-900 cursor-pointer" onclick="openLightbox(2)">
+                        <img src="https://images.unsplash.com/photo-1605497746444-ac9da58d7ec9?auto=format&fit=crop&w=600&q=80" alt="Corte y Estilo 3" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
+                        <div class="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center flex-col gap-2">
+                            <i data-lucide="instagram" class="w-6 h-6 text-amber-500"></i>
+                            <span class="text-zinc-200 text-xs font-semibold tracking-wider">Ver Imagen</span>
+                        </div>
+                    </div>
+                    
+                    <!-- Foto 4 -->
+                    <div class="relative group aspect-square rounded-xl overflow-hidden bg-zinc-900 border border-zinc-900 cursor-pointer" onclick="openLightbox(3)">
+                        <img src="https://images.unsplash.com/photo-1599351431202-1e0f0137899a?auto=format&fit=crop&w=600&q=80" alt="Corte y Estilo 4" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
+                        <div class="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center flex-col gap-2">
+                            <i data-lucide="instagram" class="w-6 h-6 text-amber-500"></i>
+                            <span class="text-zinc-200 text-xs font-semibold tracking-wider">Ver Imagen</span>
+                        </div>
+                    </div>
+                    
+                    <!-- Foto 5 -->
+                    <div class="relative group aspect-square rounded-xl overflow-hidden bg-zinc-900 border border-zinc-900 cursor-pointer" onclick="openLightbox(4)">
+                        <img src="https://images.unsplash.com/photo-1622286342621-4bd786c2447c?auto=format&fit=crop&w=600&q=80" alt="Corte y Estilo 5" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
+                        <div class="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center flex-col gap-2">
+                            <i data-lucide="instagram" class="w-6 h-6 text-amber-500"></i>
+                            <span class="text-zinc-200 text-xs font-semibold tracking-wider">Ver Imagen</span>
+                        </div>
+                    </div>
+                    
+                    <!-- Foto 6 -->
+                    <div class="relative group aspect-square rounded-xl overflow-hidden bg-zinc-900 border border-zinc-900 cursor-pointer" onclick="openLightbox(5)">
+                        <img src="https://images.unsplash.com/photo-1512864084360-7c0c4d0a0845?auto=format&fit=crop&w=600&q=80" alt="Corte y Estilo 6" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
+                        <div class="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center flex-col gap-2">
+                            <i data-lucide="instagram" class="w-6 h-6 text-amber-500"></i>
+                            <span class="text-zinc-200 text-xs font-semibold tracking-wider">Ver Imagen</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================================================
+             7. CONTACTO, HORARIOS Y UBICACIÓN
+             ========================================================================= -->
+        <section id="contacto" class="py-24 bg-zinc-950 border-t border-zinc-900 relative">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid lg:grid-cols-12 gap-12 items-center">
+                    
+                    <!-- Columna Izquierda: Horarios y Datos de Contacto -->
+                    <div class="lg:col-span-5 space-y-8">
+                        <div>
+                            <span class="text-amber-500 font-semibold text-xs uppercase tracking-[0.2em]">Contacto & Horarios</span>
+                            <h2 class="font-display font-bold text-3xl sm:text-4xl text-zinc-100 mt-2">¿Dónde Encontrarnos?</h2>
+                            <div class="w-12 h-1 bg-gradient-to-r from-amber-500 to-orange-500 mt-4 rounded-full"></div>
+                        </div>
+
+                        <!-- [EDITAR DIAS Y HORARIOS DE APERTURA] -->
+                        <div class="bg-zinc-900/40 border border-zinc-900 rounded-2xl p-6 sm:p-8 space-y-4 backdrop-blur-sm">
+                            <h3 class="font-display font-bold text-lg text-zinc-100 border-b border-zinc-800 pb-3 flex items-center gap-2">
+                                <i data-lucide="clock" class="w-5 h-5 text-amber-500"></i>
+                                Días & Horarios de Apertura
+                            </h3>
+                            <div class="space-y-3">
+                                <div class="flex justify-between text-sm">
+                                    <span class="text-zinc-400 font-medium">Lunes a Viernes</span>
+                                    <span class="text-zinc-200 font-semibold">10:00 hs - 20:00 hs</span>
+                                </div>
+                                <div class="flex justify-between text-sm">
+                                    <span class="text-zinc-400 font-medium">Sábados</span>
+                                    <span class="text-zinc-200 font-semibold">09:00 hs - 19:00 hs</span>
+                                </div>
+                                <div class="flex justify-between text-sm">
+                                    <span class="text-zinc-400 font-medium">Domingos & Feriados</span>
+                                    <span class="text-amber-500 font-semibold">Cerrado</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- [EDITAR DATOS FÍSICOS DE CONTACTO] -->
+                        <div class="space-y-4">
+                            <!-- Dirección física -->
+                            <div class="flex items-start gap-4">
+                                <div class="w-10 h-10 rounded-lg bg-zinc-900 border border-zinc-800 flex items-center justify-center text-amber-500 shrink-0">
+                                    <i data-lucide="map-pin" class="w-5 h-5"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-medium text-sm text-zinc-300">Dirección</h4>
+                                    <p class="text-zinc-400 text-sm font-light mt-0.5">Av. Corrientes 1540, Ciudad Autónoma de Buenos Aires</p>
+                                </div>
+                            </div>
+                            
+                            <!-- WhatsApp / Teléfono (Cambia el número de teléfono y el enlace wa.me) -->
+                            <div class="flex items-start gap-4">
+                                <div class="w-10 h-10 rounded-lg bg-zinc-900 border border-zinc-800 flex items-center justify-center text-amber-500 shrink-0">
+                                    <i data-lucide="phone" class="w-5 h-5"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-medium text-sm text-zinc-300">Teléfono / WhatsApp</h4>
+                                    <a href="https://wa.me/541123456789" class="text-amber-500 text-sm font-semibold mt-0.5 hover:underline block">+54 11 2345-6789</a>
+                                </div>
+                            </div>
+                            
+                            <!-- Correo electrónico -->
+                            <div class="flex items-start gap-4">
+                                <div class="w-10 h-10 rounded-lg bg-zinc-900 border border-zinc-800 flex items-center justify-center text-amber-500 shrink-0">
+                                    <i data-lucide="mail" class="w-5 h-5"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-medium text-sm text-zinc-300">Email</h4>
+                                    <a href="mailto:info@aureumbarber.com" class="text-zinc-400 text-sm font-light mt-0.5 hover:text-amber-500 block">info@aureumbarber.com</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- [EDITAR MAPA DE GOOGLE MAPS]: 
+                         Reemplaza la URL del atributo 'src' del iframe con la de tu local.
+                         Para ello, ve a Google Maps, busca tu local, haz clic en Compartir -> Incorporar mapa
+                         y copia únicamente la dirección URL sugerida dentro de src="..." -->
+                    <div class="lg:col-span-7 h-96 w-full bg-zinc-900 border border-zinc-800 rounded-2xl overflow-hidden relative group">
+                        <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-zinc-800/20 via-zinc-900 to-zinc-950 z-10 pointer-events-none"></div>
+                        <iframe 
+                            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3284.016887889396!2d-58.38883658477038!3d-34.60373888045939!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x95bccac69695efd5%3A0xe5a3c05fbcf9cf6!2sAv.%20Corrientes%201540%2C%20C1042%20CABA!5e0!3m2!1ses-419!2sar!4v1655000000000!5m2!1ses-419!2sar" 
+                            width="100%" 
+                            height="100%" 
+                            style="border:0; filter: grayscale(1) invert(0.9) contrast(1.1) brightness(0.8);" 
+                            allowfullscreen="" 
+                            loading="lazy" 
+                            referrerpolicy="no-referrer-when-downgrade"
+                            title="Mapa de ubicación Aureum Barber"
+                            class="relative z-0">
+                        </iframe>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- =========================================================================
+         8. PIE DE PÁGINA (FOOTER)
+         ========================================================================= -->
+    <footer class="bg-zinc-950 border-t border-zinc-900 py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-6 text-center md:text-left">
+            <div>
+                <!-- Logotipo en el pie de página -->
+                <a href="#" class="flex items-center justify-center md:justify-start gap-2 group mb-3">
+                    <div class="w-8 h-8 rounded-lg bg-amber-500 flex items-center justify-center">
+                        <i data-lucide="scissors" class="w-4 h-4 text-zinc-950 stroke-[2.5]"></i>
+                    </div>
+                    <span class="font-display font-bold text-lg tracking-wider text-zinc-100">AUREUM</span>
+                </a>
+                <!-- Copyright o derechos de autor -->
+                <p class="text-zinc-500 text-xs font-light">&copy; 2026 Aureum Barber Club. Todos los derechos reservados.</p>
+            </div>
+            
+            <!-- [EDITAR ENLACES A REDES SOCIALES DEL PIE DE PÁGINA]: Reemplazar el "#" por el link real -->
+            <div class="flex gap-4">
+                <a href="#" class="w-10 h-10 rounded-full bg-zinc-900 border border-zinc-800 text-zinc-400 hover:text-amber-500 flex items-center justify-center transition-colors">
+                    <i data-lucide="facebook" class="w-5 h-5"></i>
+                </a>
+                <a href="#" class="w-10 h-10 rounded-full bg-zinc-900 border border-zinc-800 text-zinc-400 hover:text-amber-500 flex items-center justify-center transition-colors">
+                    <i data-lucide="instagram" class="w-5 h-5"></i>
+                </a>
+                <a href="#" class="w-10 h-10 rounded-full bg-zinc-900 border border-zinc-800 text-zinc-400 hover:text-amber-500 flex items-center justify-center transition-colors">
+                    <i data-lucide="twitter" class="w-5 h-5"></i>
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Contenedor del Lightbox (Visualizador grande de fotos. No modificar) -->
+    <div id="lightbox" class="fixed inset-0 z-50 bg-black/90 backdrop-blur-md hidden items-center justify-center p-4">
+        <button onclick="closeLightbox()" class="absolute top-6 right-6 text-zinc-400 hover:text-zinc-100 p-2" aria-label="Cerrar modal">
+            <i data-lucide="x" class="w-8 h-8"></i>
+        </button>
+        <button onclick="prevLightboxImage()" class="absolute left-4 top-1/2 -translate-y-1/2 text-zinc-400 hover:text-zinc-100 p-2" aria-label="Imagen anterior">
+            <i data-lucide="chevron-left" class="w-8 h-8"></i>
+        </button>
+        <button onclick="nextLightboxImage()" class="absolute right-4 top-1/2 -translate-y-1/2 text-zinc-400 hover:text-zinc-100 p-2" aria-label="Imagen siguiente">
+            <i data-lucide="chevron-right" class="w-8 h-8"></i>
+        </button>
+        <div class="max-w-4xl max-h-[80vh] flex flex-col items-center">
+            <img id="lightbox-img" src="" alt="Corte ampliado" class="max-w-full max-h-[75vh] object-contain rounded-lg border border-zinc-800">
+            <p id="lightbox-caption" class="text-zinc-400 text-sm font-light mt-4 tracking-wide"></p>
+        </div>
+    </div>
+
+    <!-- =========================================================================
+         9. PROGRAMACIÓN JAVASCRIPT (Controla el funcionamiento interactivo)
+         ========================================================================= -->
+    <script>
+        // Inicialización de Iconos Lucide
+        lucide.createIcons();
+
+        // Control del menú de navegación flotante pegajoso (Sticky Navbar)
+        const header = document.getElementById('main-header');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 20) {
+                header.classList.add('bg-zinc-950/80', 'backdrop-blur-md', 'border-zinc-900', 'h-16', 'sm:h-20');
+                header.classList.remove('border-transparent', 'h-20', 'sm:h-24');
+            } else {
+                header.classList.remove('bg-zinc-950/80', 'backdrop-blur-md', 'border-zinc-900', 'h-16', 'sm:h-20');
+                header.classList.add('border-transparent', 'h-20', 'sm:h-24');
+            }
+        });
+
+        // Control de apertura/cierre del menú móvil colapsable
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const menuIcon = document.getElementById('menu-icon');
+        const closeIcon = document.getElementById('close-icon');
+
+        function toggleMobileMenu() {
+            const isOpen = !mobileMenu.classList.contains('hidden');
+            if (isOpen) {
+                mobileMenu.classList.add('hidden');
+                menuIcon.classList.remove('hidden');
+                closeIcon.classList.add('hidden');
+            } else {
+                mobileMenu.classList.remove('hidden');
+                menuIcon.classList.add('hidden');
+                closeIcon.classList.remove('hidden');
+            }
+        }
+        mobileMenuBtn.addEventListener('click', toggleMobileMenu);
+
+        // =====================================================================
+        // [EDITAR DATOS DE LA GALERÍA LIGHTBOX]:
+        // Si cambias las imágenes en la galería HTML arriba (sección 6), 
+        // debes cambiar también las URLs de aquí abajo en el mismo orden (0 a 5)
+        // para que coincidan al ampliarse y mostrar el texto correcto.
+        // =====================================================================
+        const galleryImages = [
+            { src: 'https://images.unsplash.com/photo-1621605815971-fbc98d665033?auto=format&fit=crop&w=1200&q=80', caption: 'Estilo Degradado Texturado & Perfilado de Barba' },
+            { src: 'https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&w=1200&q=80', caption: 'Corte Clásico Tijera y Detalle con Navaja' },
+            { src: 'https://images.unsplash.com/photo-1605497746444-ac9da58d7ec9?auto=format&fit=crop&w=1200&q=80', caption: 'Degradado Skin Fade Nítido con Navaja' },
+            { src: 'https://images.unsplash.com/photo-1599351431202-1e0f0137899a?auto=format&fit=crop&w=1200&q=80', caption: 'Peinado Pompadour Clásico Modernizado' },
+            { src: 'https://images.unsplash.com/photo-1622286342621-4bd786c2447c?auto=format&fit=crop&w=1200&q=80', caption: 'Afeitado Tradicional con Toalla Caliente' },
+            { src: 'https://images.unsplash.com/photo-1512864084360-7c0c4d0a0845?auto=format&fit=crop&w=1200&q=80', caption: 'Perfilado Estructurado y Alisado Superior' }
+        ];
+        
+        // Funcionamiento lógico del Lightbox (No modificar)
+        const lightbox = document.getElementById('lightbox');
+        const lightboxImg = document.getElementById('lightbox-img');
+        const lightboxCaption = document.getElementById('lightbox-caption');
+        let currentImgIndex = 0;
+
+        function openLightbox(index) {
+            currentImgIndex = index;
+            lightboxImg.src = galleryImages[index].src;
+            lightboxCaption.textContent = galleryImages[index].caption;
+            lightbox.classList.remove('hidden');
+            lightbox.classList.add('flex');
+            document.body.classList.add('overflow-hidden');
+        }
+
+        function closeLightbox() {
+            lightbox.classList.remove('flex');
+            lightbox.classList.add('hidden');
+            document.body.classList.remove('overflow-hidden');
+        }
+
+        function nextLightboxImage() {
+            currentImgIndex = (currentImgIndex + 1) % galleryImages.length;
+            lightboxImg.src = galleryImages[currentImgIndex].src;
+            lightboxCaption.textContent = galleryImages[currentImgIndex].caption;
+        }
+
+        function prevLightboxImage() {
+            currentImgIndex = (currentImgIndex - 1 + galleryImages.length) % galleryImages.length;
+            lightboxImg.src = galleryImages[currentImgIndex].src;
+            lightboxCaption.textContent = galleryImages[currentImgIndex].caption;
+        }
+
+        window.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                closeLightbox();
+            }
+        });
+    </script>
+</body>
+</html>
